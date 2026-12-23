@@ -49,4 +49,5 @@ Segui la lista in [PUBBLICARE.md](PUBBLICARE.md). L'editor `/admin` resta solo s
 
 - Stile: `assets/css/main.css`; struttura: `layouts/`.
 - Isolinee, mare e bosco sono immagini in `static/img/`, generate da `tools/` (Python + numpy): `python tools/gen_land.py static/img` e `python tools/gen_sea.py static/img`.
+- Simbolo del sito: `static/img/icon.svg`; copie per browser vecchi e iPhone: `static/favicon.ico`, `static/apple-touch-icon.png`.
 - Musica: `static/audio/jazz.mp3` ("Jazz" di lnplusmusic, Pixabay).

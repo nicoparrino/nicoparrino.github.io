@@ -4,9 +4,9 @@
 
 ## Prima di pubblicare
 
-Il sito è già su GitHub, in un repository **privato**: https://github.com/nicolaidea/sito_web
+Indirizzo scelto: **https://nicparrino.github.io** (già scritto in `hugo.toml`). Per ora il sito è su GitHub in un repository **privato**, `sito_web`.
 
-- [ ] In `hugo.toml` sostituire `USERNAME` con `nicolaidea`.
+- [ ] Cambiare il nome dell'account GitHub da `nicolaidea` a `nicparrino`: *Settings → Account → Change username*. L'indirizzo del sito dipende da questo nome.
 - [ ] Creare il file di pubblicazione in `.github/workflows/`: **oggi manca**, e senza il sito non va online.
 - [ ] In quel file, subito dopo il comando `hugo`, aggiungere la riga che toglie l'editor dal sito pubblicato:
 
@@ -14,20 +14,28 @@ Il sito è già su GitHub, in un repository **privato**: https://github.com/nico
   rm -rf public/admin
   ```
 
-- [ ] Rileggere i testi: rendendo pubblico il repository, chiunque può leggere anche bozze, versioni vecchie dei file e l'email usata nei commit.
+- [ ] Rileggere i testi: il repository del sito sarà pubblico, quindi chiunque può leggere anche bozze e versioni vecchie dei file.
 - [ ] Attivare la verifica in due passaggi sull'account GitHub: chi entra lì può modificare il sito.
 
 ## Pubblicare
 
-1. Nel repository: *Settings → General*, cambiare il nome in `nicolaidea.github.io`. Con un altro nome il sito finirebbe in una sottocartella e alcune immagini non si vedrebbero.
-2. In fondo alla stessa pagina: *Change visibility → Public*. Con un account GitHub gratuito le Pages richiedono un repository pubblico.
-3. *Settings → Pages → Source: GitHub Actions*.
-4. Caricare le modifiche fatte qui sopra.
+Si usa un repository **nuovo**, non si rende pubblico `sito_web`: lì è ancora leggibile il primo commit, con la Gmail.
+
+1. Creare su GitHub un repository pubblico **vuoto** chiamato `nicparrino.github.io`. Con un altro nome il sito finirebbe in una sottocartella e alcune immagini non si vedrebbero.
+2. Nel nuovo repository: *Settings → Pages → Source: GitHub Actions*.
+3. Caricarci il sito, dal terminale in questa cartella:
+
+   ```bash
+   git remote set-url origin https://github.com/nicparrino/nicparrino.github.io.git
+   git push -u origin main
+   ```
+
+4. Quando il sito funziona, cancellare il vecchio `sito_web`: *Settings → General → Delete this repository*.
 
 ## Subito dopo
 
-- [ ] `https://nicolaidea.github.io/` si apre.
-- [ ] `https://nicolaidea.github.io/admin/` dà **pagina non trovata (404)**. Se si apre l'editor, manca la riga `rm -rf public/admin`.
+- [ ] `https://nicparrino.github.io/` si apre.
+- [ ] `https://nicparrino.github.io/admin/` dà **pagina non trovata (404)**. Se si apre l'editor, manca la riga `rm -rf public/admin`.
 
 ## Da lì in poi
 

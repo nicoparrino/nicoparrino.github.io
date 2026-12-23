@@ -4,15 +4,9 @@
 
 ## Prima di pubblicare
 
-Indirizzo scelto: **https://nicparrino.github.io** (già scritto in `hugo.toml`). Per ora il sito è su GitHub in un repository **privato**, `sito_web`.
+Indirizzo scelto: **https://nicoparrino.github.io** (già scritto in `hugo.toml`). Per ora il sito è su GitHub in un repository **privato**, `sito_web`.
 
-- [ ] Cambiare il nome dell'account GitHub da `nicolaidea` a `nicparrino`: *Settings → Account → Change username*. L'indirizzo del sito dipende da questo nome.
-- [ ] Creare il file di pubblicazione in `.github/workflows/`: **oggi manca**, e senza il sito non va online.
-- [ ] In quel file, subito dopo il comando `hugo`, aggiungere la riga che toglie l'editor dal sito pubblicato:
-
-  ```bash
-  rm -rf public/admin
-  ```
+Il file che pubblica il sito è pronto: `.github/workflows/pubblica.yml`. Genera il sito, toglie l'editor (`rm -rf public/admin`) e lo mette online. Nel repository privato non fa nulla.
 
 - [ ] Rileggere i testi: il repository del sito sarà pubblico, quindi chiunque può leggere anche bozze e versioni vecchie dei file.
 - [ ] Attivare la verifica in due passaggi sull'account GitHub: chi entra lì può modificare il sito.
@@ -21,21 +15,21 @@ Indirizzo scelto: **https://nicparrino.github.io** (già scritto in `hugo.toml`)
 
 Si usa un repository **nuovo**, non si rende pubblico `sito_web`: lì è ancora leggibile il primo commit, con la Gmail.
 
-1. Creare su GitHub un repository pubblico **vuoto** chiamato `nicparrino.github.io`. Con un altro nome il sito finirebbe in una sottocartella e alcune immagini non si vedrebbero.
-2. Nel nuovo repository: *Settings → Pages → Source: GitHub Actions*.
-3. Caricarci il sito, dal terminale in questa cartella:
+1. Creare su GitHub un repository pubblico **vuoto** chiamato `nicoparrino.github.io`. Con un altro nome il sito finirebbe in una sottocartella e alcune immagini non si vedrebbero.
+2. Caricarci il sito, dal terminale in questa cartella:
 
    ```bash
-   git remote set-url origin https://github.com/nicparrino/nicparrino.github.io.git
+   git remote set-url origin https://github.com/nicoparrino/nicoparrino.github.io.git
    git push -u origin main
    ```
 
+3. Nel nuovo repository: *Settings → Pages → Source: GitHub Actions*. Poi *Actions → Pubblica il sito → Run workflow* (il primo tentativo, partito prima di questa impostazione, può risultare fallito).
 4. Quando il sito funziona, cancellare il vecchio `sito_web`: *Settings → General → Delete this repository*.
 
 ## Subito dopo
 
-- [ ] `https://nicparrino.github.io/` si apre.
-- [ ] `https://nicparrino.github.io/admin/` dà **pagina non trovata (404)**. Se si apre l'editor, manca la riga `rm -rf public/admin`.
+- [ ] `https://nicoparrino.github.io/` si apre.
+- [ ] `https://nicoparrino.github.io/admin/` dà **pagina non trovata (404)**. Se si apre l'editor, in `pubblica.yml` manca la riga `rm -rf public/admin`.
 
 ## Da lì in poi
 

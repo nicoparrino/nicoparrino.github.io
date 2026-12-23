@@ -1,4 +1,4 @@
-baseURL = "https://nicparrino.github.io/"
+baseURL = "https://nicoparrino.github.io/"
 locale = "en"
 title = "Nicolò Parrino"
 disableKinds = ["taxonomy", "term"]

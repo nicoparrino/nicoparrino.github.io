@@ -1,0 +1,12 @@
+<div class="glass list">
+{{ range . }}
+  <div class="row">
+    <p class="label">{{ .n }}</p>
+    <div>
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+      {{ with .tools }}<p class="small">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+{{ end }}
+</div>

@@ -1,0 +1,8 @@
+{{ $a := hugo.Data.about }}
+<div class="wrap">
+  <details class="glass about">
+    <summary><span class="label">About this page</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4,7 L9,12 L14,7"/></svg></summary>
+    {{ range $a.rows }}<div class="row"><p class="label">{{ .title }}</p><p>{{ .text }}</p></div>{{ end }}
+  </details>
+  <p class="closing">{{ $a.closing }}</p>
+</div>

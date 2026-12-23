@@ -1,0 +1,21 @@
+steps:
+  - n: "01"
+    title: Field survey
+    text: "Geomorphological and structural mapping of active faults and the landscapes they deform: fault scarps, river valleys, coastal cliffs with marine terraces and tidal notches. Field measurements are the ground truth for everything that follows."
+    tools: Field mapping · UAV photogrammetry
+  - n: "02"
+    title: Morphometry and spatial analysis
+    text: "Quantitative analysis of landforms shaped by active faults: paleoshorelines and other sea-level proxies, river long profiles, drainage networks and divides, swath profiles across fault zones."
+    tools: MATLAB · QGIS
+  - n: "03"
+    title: Satellite geodesy and remote sensing
+    text: "InSAR processing from raw radar data to deformation maps and time series; shoreline extraction from optical imagery, down to sub-pixel position, for tectonic signals as well as coastal morphodynamics and storm response."
+    tools: ISCE2 · Sentinel-1 · COSMO-SkyMed · Sentinel-2
+  - n: "04"
+    title: Modelling and inversion
+    text: "Elastic dislocation models and geodetic inversion of coseismic and long-term deformation, with Bayesian estimates of fault parameters and of their uncertainty."
+    tools: Okada models · Bayesian inversion · MATLAB · Python
+  - n: "05"
+    title: Machine learning
+    text: "Used where it helps the search: machine-learning seismic attributes to pick faults offshore, cross-validated regression to rank what controls a process. Still an exploration, and a good place to start a collaboration."
+    tools: ""

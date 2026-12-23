@@ -1,0 +1,11 @@
+<div class="glass list">
+{{ range . }}
+  <div class="row">
+    <p class="label">{{ .Params.category }}</p>
+    <div>
+      <h3>{{ if .Content }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h3>
+      <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary }}{{ end }}</p>
+    </div>
+  </div>
+{{ end }}
+</div>

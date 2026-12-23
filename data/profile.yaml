@@ -1,0 +1,50 @@
+name: Nicolò Parrino
+suffix: PhD
+affiliation: Researcher at Istituto Nazionale di Geofisica e Vulcanologia (INGV) · Italy
+avatar: /img/avatar.jpg
+avatar_alt: Portrait of Nicolò Parrino on a beach
+disclaimer: "This site is unfinished, and it may well stay that way. For now it
+  is a hub: my profiles, my papers, a few notes."
+lead: I study active tectonics and landscape evolution across the sea-land boundary.
+tagline: "The shoreline as a measuring stick: the sea surface is an
+  equipotential surface, so a past shoreline that is no longer level tells how
+  far the land has moved relative to the sea, in one earthquake or over 125
+  kyr."
+keywords:
+  - Active tectonics
+  - Earthquake deformation
+  - Paleogeodesy
+  - Marine terraces
+invite: Interested in some of my research topics? Let's talk.
+email: nicolo.parrino@ingv.it
+guide: "Each band below is a shoreline: today's, then the highstands of MIS 5.5
+  and MIS 7.5. Scroll inland, and back in time ↓"
+links:
+  - group: papers
+    items:
+      - abbr: GS
+        name: GScholar
+        url: https://scholar.google.com/citations?user=lBOjW0QAAAAJ&hl=en
+        icon: /img/google-scholar.svg
+      - abbr: SC
+        name: Scopus
+        url: https://www.scopus.com/authid/detail.uri?authorId=57198883621
+        icon: /img/scopus.svg
+      - abbr: OR
+        name: ORCID
+        url: https://orcid.org/0000-0003-1814-622X
+        icon: /img/orcid.svg
+      - abbr: RG
+        name: ResearchGate
+        url: https://www.researchgate.net/profile/Nicolo-Parrino
+        icon: /img/researchgate.svg
+  - group: social
+    items:
+      - abbr: BS
+        name: Bluesky
+        url: https://bsky.app/profile/nicoparrino.bsky.social
+        icon: /img/bluesky.svg
+      - abbr: X
+        name: X
+        url: https://x.com/nicparrino
+        icon: /img/x.svg

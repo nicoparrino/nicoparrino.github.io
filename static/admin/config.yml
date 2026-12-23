@@ -1,0 +1,113 @@
+# Decap CMS: the editor at /admin. Replace USERNAME/REPOSITORY with your GitHub repository.
+backend:
+  name: github
+  repo: USERNAME/REPOSITORY
+  branch: main
+# Edit on your own computer without logging in: run `npx decap-server` next to `hugo server`.
+local_backend: true
+media_folder: static/img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: thoughts
+    label: Thoughts
+    label_singular: Thought
+    folder: content/thoughts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Category, name: category, widget: string}
+      - {label: Summary (shown on the home page), name: summary, widget: text}
+      - {label: Order, name: weight, widget: number, value_type: int}
+      - {label: Date, name: date, widget: datetime, required: false}
+      - {label: Article (leave empty for a note without its own page), name: body, widget: markdown, required: false}
+
+  - name: site
+    label: Site sections
+    files:
+      - name: profile
+        label: Header and links
+        file: data/profile.yaml
+        fields:
+          - {label: Name, name: name, widget: string}
+          - {label: Suffix, name: suffix, widget: string, required: false}
+          - {label: Affiliation, name: affiliation, widget: string}
+          - {label: Photo, name: avatar, widget: image}
+          - {label: Photo description, name: avatar_alt, widget: string}
+          - {label: Disclaimer, name: disclaimer, widget: text}
+          - {label: Lead sentence, name: lead, widget: text}
+          - {label: Tagline, name: tagline, widget: text}
+          - {label: Keywords, name: keywords, widget: list}
+          - {label: Invitation, name: invite, widget: string}
+          - {label: Email, name: email, widget: string}
+          - {label: Guide line, name: guide, widget: text}
+          - label: Link groups
+            name: links
+            widget: list
+            fields:
+              - {label: Group, name: group, widget: string}
+              - label: Links
+                name: items
+                widget: list
+                fields:
+                  - {label: Short label, name: abbr, widget: string}
+                  - {label: Name, name: name, widget: string}
+                  - {label: Address, name: url, widget: string}
+                  - {label: Logo, name: icon, widget: image, required: false}
+      - name: bands
+        label: Bands (terraces)
+        file: data/bands.yaml
+        fields:
+          - label: Bands
+            name: bands
+            widget: list
+            fields:
+              - {label: Key, name: key, widget: string}
+              - {label: Title, name: label, widget: string}
+              - {label: Shoreline label, name: eye, widget: string}
+              - {label: Content type, name: type, widget: select, options: [posts, steps, path]}
+              - {label: Content folder (for posts), name: section, widget: string, required: false}
+              - {label: Data file (for steps), name: data, widget: string, required: false}
+              - {label: Colour, name: color, widget: color}
+              - {label: Light colour (top of the sheet), name: light, widget: color}
+              - {label: Shoreline colour, name: line, widget: color}
+              - {label: Dashed shoreline, name: dashed, widget: boolean, default: true}
+              - {label: Contours, name: contours, widget: select, options: [coast, "125", "230", woods]}
+              - {label: Open at start, name: open, widget: boolean, default: false}
+      - name: methods
+        label: How I read deformation
+        file: data/methods.yaml
+        fields:
+          - label: Steps
+            name: steps
+            widget: list
+            fields:
+              - {label: Number, name: n, widget: string}
+              - {label: Title, name: title, widget: string}
+              - {label: Text, name: text, widget: text}
+              - {label: Tools, name: tools, widget: string, required: false}
+      - name: path
+        label: How I got here
+        file: data/path.yaml
+        fields:
+          - {label: Story, name: bio, widget: text}
+          - label: Milestones
+            name: rows
+            widget: list
+            fields:
+              - {label: When, name: when, widget: string}
+              - {label: What, name: what, widget: string}
+              - {label: Where, name: where, widget: string}
+          - {label: CV (PDF), name: cv, widget: file, required: false}
+      - name: about
+        label: About this page
+        file: data/about.yaml
+        fields:
+          - label: Rows
+            name: rows
+            widget: list
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: Text, name: text, widget: text}
+          - {label: Closing line, name: closing, widget: string}

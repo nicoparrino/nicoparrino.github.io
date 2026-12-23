@@ -1,0 +1,10 @@
+<div class="glass list path">
+  <p class="bio">{{ .bio }}</p>
+  {{ range .rows }}
+  <div class="row">
+    <p class="label">{{ .when }}</p>
+    <div><h3>{{ .what }}</h3><p>{{ .where }}</p></div>
+  </div>
+  {{ end }}
+  {{ with .cv }}<p><a class="accent" href="{{ . | relURL }}">Download full CV (PDF)</a></p>{{ end }}
+</div>

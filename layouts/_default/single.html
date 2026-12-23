@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="band page" style="--c: #F4EDDC; --l: #FAF7EF">
+  <picture><source media="(max-width: 600px)" srcset="{{ "img/contours-coast-phone.svg" | relURL }}"><img class="wm" src="{{ "img/contours-coast.svg" | relURL }}" alt=""></picture>
+  <div class="wrap">
+    <p class="back"><a href="{{ "" | relURL }}">← {{ hugo.Data.profile.name }}</a></p>
+    <article class="glass article">
+      {{ with .Params.category }}<p class="label">{{ . }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Date }}{{ if not .IsZero }}<p class="meta">{{ .Format "2 January 2006" }}</p>{{ end }}{{ end }}
+      {{ .Content }}
+    </article>
+  </div>
+</section>
+{{ end }}

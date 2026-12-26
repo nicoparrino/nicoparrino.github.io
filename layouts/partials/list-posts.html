@@ -7,5 +7,7 @@
       <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary }}{{ end }}</p>
     </div>
   </div>
+{{ else }}
+  <p class="row">Nothing written down yet.</p>
 {{ end }}
 </div>

@@ -1,3 +1,3 @@
 ---
-title: Thoughts worth writing down
+title: Written in sand, worth defending
 ---

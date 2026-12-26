@@ -25,7 +25,7 @@ Aggiungi in fondo a `data/bands.yaml`, con gli stessi rientri delle altre fasce:
 ```yaml
   - key: fieldwork
     label: Field notes
-    eye: MIS 9 · ~330 kyr
+    eye: MIS 11 · ~400 kyr
     type: posts
     section: fieldwork
     color: "#FBF8EF"
@@ -81,7 +81,7 @@ Se *Article* resta vuoto, in home compare solo la nota; se lo riempi, il titolo 
 
 ## 5. Aggiornare la frase in home
 
-Il campo `guide` in `data/profile.yaml` elenca le linee di costa (oggi solo MIS 5.5 e MIS 7.5): aggiungi quella nuova.
+Il campo `guide` in `data/profile.yaml` elenca le linee di costa (oggi MIS 5.5, MIS 7.5 e MIS 9): aggiungi quella nuova.
 
 ## Se qualcosa non va
 

@@ -30,14 +30,17 @@ Ogni modifica (dall'editor o a mano nei file) si vede subito nel browser. Il sit
 |---|---|---|
 | Intestazione, email, link | `data/profile.yaml` | Site sections → Header and links |
 | Fasce (terrazzi) | `data/bands.yaml` | Site sections → Bands |
-| Pensieri / articoli | `content/thoughts/*.md` | Thoughts |
+| Note brevi (primo terrazzo) | `content/thoughts/*.md` | Written in sand (notes) |
+| Articoli del blog | `content/blog/*.md` | Thoughts that deserve writing down (blog) |
 | Metodi | `data/methods.yaml` | Site sections → How I read deformation |
 | Percorso, CV | `data/path.yaml` | Site sections → How I got here |
 | Note in fondo | `data/about.yaml` | Site sections → About this page |
 
-**Scrivere un articolo**: in *Thoughts* → *New Thought*. Se il campo *Article* resta vuoto compare solo la nota in home; se lo riempi, il titolo diventa un link alla pagina dell'articolo.
+**Scrivere un articolo del blog**: in *Thoughts that deserve writing down (blog)* → *New Post*. Il più recente compare per primo.
 
-**Aggiungere un terrazzo** (per esempio un blog): segui i passaggi in [NUOVO_TERRAZZO.md](NUOVO_TERRAZZO.md).
+**Scrivere una nota breve**: in *Written in sand (notes)* → *New Note*. Se il campo *Article* resta vuoto compare solo la nota in home; se lo riempi, il titolo diventa un link alla pagina dell'articolo.
+
+**Aggiungere un terrazzo**: segui i passaggi in [NUOVO_TERRAZZO.md](NUOVO_TERRAZZO.md).
 
 **Loghi dei link**: metti il file in `static/img/` e scrivi il percorso (es. `/img/orcid.svg`) nel campo *Logo*; senza logo compare la sigla.
 

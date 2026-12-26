@@ -5,6 +5,6 @@
   <picture><source media="(max-width: 600px)" srcset="{{ "img/contours-woods-phone.svg" | relURL }}"><img class="wm" src="{{ "img/contours-woods.svg" | relURL }}" alt=""></picture>
   {{ partial "links.html" . }}
   {{ partial "about.html" . }}
-  <picture><source media="(max-width: 600px)" srcset="{{ "img/woods-phone.svg" | relURL }}"><img class="woods" src="{{ "img/woods.svg" | relURL }}" alt=""></picture>
+  <picture><source media="(max-width: 600px)" srcset="{{ "img/woods-phone.svg" | relURL }}?v={{ readFile "static/img/woods-phone.svg" | md5 }}"><img class="woods" src="{{ "img/woods.svg" | relURL }}?v={{ readFile "static/img/woods.svg" | md5 }}" alt=""></picture>
 </section>
 {{ end }}

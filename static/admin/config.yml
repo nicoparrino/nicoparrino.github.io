@@ -10,8 +10,8 @@ public_folder: /img/uploads
 
 collections:
   - name: thoughts
-    label: Thoughts
-    label_singular: Thought
+    label: Written in sand (notes)
+    label_singular: Note
     folder: content/thoughts
     create: true
     slug: "{{slug}}"
@@ -22,6 +22,20 @@ collections:
       - {label: Order, name: weight, widget: number, value_type: int}
       - {label: Date, name: date, widget: datetime, required: false}
       - {label: Article (leave empty for a note without its own page), name: body, widget: markdown, required: false}
+
+  # No order field: posts without a weight are listed newest first.
+  - name: blog
+    label: Thoughts that deserve writing down (blog)
+    label_singular: Post
+    folder: content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Category, name: category, widget: string}
+      - {label: Summary (shown on the home page), name: summary, widget: text}
+      - {label: Date, name: date, widget: datetime}
+      - {label: Article, name: body, widget: markdown}
 
   - name: site
     label: Site sections

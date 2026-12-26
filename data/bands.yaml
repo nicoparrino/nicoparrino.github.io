@@ -3,7 +3,7 @@
 # contours: name of the watermark in static/img (contours-<name>.svg and contours-<name>-phone.svg)
 bands:
   - key: thoughts
-    label: Thoughts worth writing down
+    label: Written in sand, worth defending
     eye: Present shoreline
     type: posts
     section: thoughts
@@ -27,6 +27,16 @@ bands:
     label: How I got here
     eye: MIS 7.5 · ~230 kyr
     type: path
+    color: "#FBF8EF"
+    light: "#FDFCF8"
+    line: "#A9C4C3"
+    dashed: true
+    contours: "230"
+  - key: blog
+    label: Thoughts that deserve writing down
+    eye: MIS 9 · ~330 kyr
+    type: posts
+    section: blog
     color: "#FBF8EF"
     light: "#FDFCF8"
     line: "#A9C4C3"

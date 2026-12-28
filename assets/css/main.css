@@ -1,7 +1,7 @@
 /* Palette: text #1B2625 · secondary #3A433F · accent (links only) #1F5558 */
 :root { --ink: #1B2625; --ink2: #3A433F; --accent: #1F5558; --sea: #EAF2F3; --serif: 'Spectral', Georgia, serif; --sans: 'Karla', system-ui, sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #FBF8EF; color: var(--ink); font: 500 15px/1.6 var(--sans);
+body { margin: 0; background: #fff; color: var(--ink); font: 500 15px/1.6 var(--sans);
   text-shadow: 0 0 2px rgba(255,255,255,.9), 0 0 6px rgba(255,255,255,.75), 0 0 12px rgba(255,255,255,.5); }
 a { color: var(--accent); text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.25; }
@@ -18,11 +18,10 @@ p { margin: 0; }
   box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 28px rgba(60,50,30,.1); }
 
 /* hero: the sea, darker with every isobath */
-.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--sea); padding-bottom: 44px; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--sea); padding-bottom: 108px; }
 .hero .sea, .wm, .woods { position: absolute; left: 0; width: 100%; z-index: -1; pointer-events: none; }
 .hero .sea { top: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.disclaimer { padding: 10px 20px; background: rgba(255,255,255,.55); text-align: center; font-size: 12px; }
-.sound { position: absolute; top: 50px; right: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+.sound { margin: 4px 0 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
   border: 0; border-radius: 22px; background: rgba(255,255,255,.72); font: 600 12px var(--sans); color: var(--ink); cursor: pointer; }
 .sound .i-pause, .sound[aria-pressed="true"] .i-play { display: none; }
 .sound[aria-pressed="true"] .i-pause { display: block; }
@@ -32,14 +31,23 @@ p { margin: 0; }
 .who h1 span { font: 400 .36em var(--sans); letter-spacing: .04em; color: var(--ink2); }
 .aff { margin-top: 10px; font-size: 15px; color: var(--ink2); }
 .intro { margin-top: 44px; padding: 28px 32px 26px; border-radius: 18px; }
-.intro .lead { font: 400 28px/1.25 var(--serif); letter-spacing: -.01em; margin-bottom: 18px; }
+.intro .lead { text-wrap: balance; font: 400 28px/1.25 var(--serif); letter-spacing: -.01em; margin-bottom: 18px; }
 .intro p + p { margin-top: 12px; }
 .intro .invite { margin-top: 22px; }
 .mail a { font: 400 20px/1.3 var(--serif); }
-.guide { margin-top: 22px; max-width: 560px; color: var(--ink2); }
+.hero .tiles { margin-top: 28px; }
+/* section links: start over the bottom of the hero, then stay at the top of the screen */
+.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; max-width: 844px; margin: -76px auto 20px; padding: 8px 32px; overflow-x: auto; scrollbar-width: none; pointer-events: none; }
+.jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: 0 1px 5px rgba(27,38,37,.16); font-weight: 600; font-size: 14px; text-decoration: none; text-shadow: none; pointer-events: auto; }
+.band { scroll-margin-top: 60px; }
+.jump a:hover { text-decoration: underline; }
+
+/* white veil that softens every background, never the text; .edge fades by the same amount over the white body */
+:root { --veil: .25; }
+.hero::after, .band::after, .tail::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #fff; opacity: var(--veil); }
 
 /* bands: one sheet per shoreline */
-.edge { display: block; width: 100%; height: 28px; overflow: visible; filter: drop-shadow(0 -2px 4px rgba(27,38,37,.12)); }
+.edge { opacity: calc(1 - var(--veil)); display: block; width: 100%; overflow: visible; filter: drop-shadow(0 -2px 4px rgba(27,38,37,.12)); }
 .band { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--l) 0, var(--c) 110px); }
 .wm { top: 0; height: 100%; object-fit: cover; object-position: 50% 0;
   -webkit-mask-image: linear-gradient(to right, #000, #000 12%, rgba(0,0,0,.22) 30%, rgba(0,0,0,.22) 70%, #000 88%);
@@ -48,7 +56,6 @@ summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 6px; padding-bottom: 20px; }
 .head h2 { font-size: 28px; line-height: 1.2; }
-.eye { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; color: var(--ink2); }
 .chev { flex: none; margin-left: 6px; transition: transform .2s; }
 details[open] > summary .chev { transform: rotate(180deg); }
 .body { padding-bottom: 56px; }
@@ -67,10 +74,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .tail { position: relative; isolation: isolate; overflow: hidden; padding: 44px 0 320px;
   background: linear-gradient(180deg, #FBF8EF 0, #F6F5E8 38%, #ECEFDD 70%, #DFE7D0 100%); }
 .tail .wm { opacity: .9; }
-.woods { bottom: 0; height: 460px; object-fit: cover; object-position: 50% 100%; filter: blur(.7px); }
-.links h2 { font-size: 28px; margin-bottom: 24px; }
+.woods { bottom: 0; height: 460px; object-fit: cover; object-position: 50% 100%; } /* no CSS blur here: likely cause of a magenta line along its edge in iPhone Safari */
 .tiles { display: flex; flex-wrap: wrap; gap: 20px 8px; }
-.tiles + .tiles { margin-top: 20px; }
 .tile { display: flex; flex-direction: column; gap: 8px; width: 104px; text-decoration: none; }
 .chip { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; font: 600 14px var(--sans); letter-spacing: .04em; color: var(--accent); }
 .chip img { width: 48px; height: 30px; object-fit: contain; } /* wider than tall: room for wordmarks (Scopus) */
@@ -92,7 +97,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
-  .sound { top: 96px; }
+  .jump { padding: 8px 20px; }
   .who { padding-top: 24px; }
   .avatar { width: 104px; height: 104px; border-width: 4px; }
   .who h1 { font-size: 34px; }
@@ -103,8 +108,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
   .list, .about { padding-left: 16px; padding-right: 16px; }
   .path { padding: 20px 18px 18px; }
   .body { padding-bottom: 36px; }
-  .tile { width: 78px; }
-  .links h2 { font-size: 22px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tile { width: auto; }
   .tail { padding-bottom: 260px; }
   .woods { height: 380px; }
   .wm { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.6), rgba(0,0,0,.35) 50%, rgba(0,0,0,.6)); mask-image: linear-gradient(to right, rgba(0,0,0,.6), rgba(0,0,0,.35) 50%, rgba(0,0,0,.6)); }

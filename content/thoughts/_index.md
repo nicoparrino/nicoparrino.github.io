@@ -1,3 +1,3 @@
 ---
-title: Written in sand, worth defending
+title: Ideas I care about
 ---

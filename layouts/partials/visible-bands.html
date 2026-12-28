@@ -1,0 +1,6 @@
+{{/* Bands shown on the home page: a "posts" band stays hidden until its folder has a post. */}}
+{{ $out := slice }}
+{{ range hugo.Data.bands.bands }}
+  {{ if or (ne .type "posts") (where site.RegularPages "Section" .section) }}{{ $out = $out | append . }}{{ end }}
+{{ end }}
+{{ return $out }}

@@ -1,0 +1,38 @@
+# Selected papers, newest first. "N. Parrino" is set in bold automatically.
+papers:
+  - year: "2026"
+    title: Tectonic activity and river mouth proximity drive submarine canyon retreat along Italian coasts
+    authors: N. Parrino, F. Caldareri, P. Burrato, M. Palano, S. Stramondo, V. Lo Presti, M. Agate, M. Gasparo Morticelli, A. Sulli
+    journal: Communications Earth & Environment
+    url: https://doi.org/10.1038/s43247-026-03373-7
+    text: "More than 2,700 canyon heads around Italy, set against seismicity, uplift rates and satellite-measured deformation. Proximity to river mouths and regional seismicity are the primary drivers of a canyon's susceptibility to retreat."
+  - year: "2026"
+    title: "Morphometric inversion of paleo-geodetic markers along the Kachchh Mainland Fault: harmonizing fault kinematics and seismic potential in Kachchh, Western India"
+    authors: E. Srivastava, M. S. Gadhavi, N. Parrino, N. Sharma, P. Burrato, M. Dhali, J. N. Malik, M. Gasparo Morticelli, A. Sulli
+    journal: Tectonics
+    url: https://doi.org/10.1029/2024TC008803
+    text: "Deformed landforms inverted for the fault beneath them: a reverse fault dipping 51° south, slipping at about 1.5 mm/yr over the last 30 kyr."
+  - year: "2025"
+    title: "Decoding Late Quaternary faulting through marine terraces and MIS 5.5 tilted tidal notches: insights from central Mediterranean Sea (NW Sicily, Italy)"
+    authors: M. Agate, F. Antonioli, F. Caldareri, S. Devoto, M. Gasparo Morticelli, A. Sulli, N. Parrino, S. Furlani
+    journal: Geomorphology
+    url: https://doi.org/10.1016/j.geomorph.2024.109587
+    text: "At Capo Rama, MIS 5.5 markers stand anywhere from 34 to 1.9 m above sea level along a north-south transect. The seaward tilt points to a buried fault that was not known before."
+  - year: "2024"
+    title: "On the shoreline monitoring via earth observation: an isoradiometric method"
+    authors: F. Caldareri, A. Sulli, N. Parrino, G. Dardanelli, S. Todaro, A. Maltese
+    journal: Remote Sensing of Environment
+    url: https://doi.org/10.1016/j.rse.2024.114286
+    text: "A way to extract sandy shorelines from satellite images at sub-pixel resolution, from their radiometric signature. Validated with GNSS surveys and applied to three beaches in Sicily."
+  - year: "2023"
+    title: Plio-Quaternary coastal landscape evolution of north-western Sicily (Italy)
+    authors: N. Parrino, P. Burrato, A. Sulli, M. Gasparo Morticelli, M. Agate, E. Srivastava, J. N. Malik, C. Di Maggio
+    journal: Journal of Maps
+    url: https://doi.org/10.1080/17445647.2022.2159889
+    text: "More than 300 shoreline points on marine terraces, in six orders, turned into a map and an evolutionary model of the coast. Their uplift rates fit the regional increase towards the east."
+  - year: "2022"
+    title: "Elusive active faults in a low strain rate region (Sicily, Italy): hints from a multidisciplinary land-to-sea approach"
+    authors: N. Parrino, F. Pepe, P. Burrato, G. Dardanelli, M. Corradino, C. Pipitone, M. Gasparo Morticelli, A. Sulli, C. Di Maggio
+    journal: Tectonophysics
+    url: https://doi.org/10.1016/j.tecto.2022.229520
+    text: "Evidence from land and sea in an area that deforms by 1 mm/yr or less: two active faults modelled in 3D, the slip rate of one segment, and a new GNSS velocity field."

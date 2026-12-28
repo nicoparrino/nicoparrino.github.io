@@ -10,7 +10,7 @@ public_folder: /img/uploads
 
 collections:
   - name: thoughts
-    label: Written in sand (notes)
+    label: Ideas I care about (notes)
     label_singular: Note
     folder: content/thoughts
     create: true
@@ -49,13 +49,11 @@ collections:
           - {label: Affiliation, name: affiliation, widget: string}
           - {label: Photo, name: avatar, widget: image}
           - {label: Photo description, name: avatar_alt, widget: string}
-          - {label: Disclaimer, name: disclaimer, widget: text}
           - {label: Lead sentence, name: lead, widget: text}
           - {label: Tagline, name: tagline, widget: text}
-          - {label: Keywords, name: keywords, widget: list}
           - {label: Invitation, name: invite, widget: string}
           - {label: Email, name: email, widget: string}
-          - {label: Guide line, name: guide, widget: text}
+          - {label: Work address, name: address, widget: string}
           - label: Link groups
             name: links
             widget: list
@@ -79,16 +77,29 @@ collections:
             fields:
               - {label: Key, name: key, widget: string}
               - {label: Title, name: label, widget: string}
-              - {label: Shoreline label, name: eye, widget: string}
-              - {label: Content type, name: type, widget: select, options: [posts, steps, path]}
+              - {label: Content type, name: type, widget: select, options: [papers, posts, steps, path]}
               - {label: Content folder (for posts), name: section, widget: string, required: false}
               - {label: Data file (for steps), name: data, widget: string, required: false}
               - {label: Colour, name: color, widget: color}
               - {label: Light colour (top of the sheet), name: light, widget: color}
               - {label: Shoreline colour, name: line, widget: color}
-              - {label: Dashed shoreline, name: dashed, widget: boolean, default: true}
+              - {label: Sea foam (present shoreline only), name: foam, widget: boolean, default: false}
               - {label: Contours, name: contours, widget: select, options: [coast, "125", "230", woods]}
               - {label: Open at start, name: open, widget: boolean, default: false}
+      - name: papers
+        label: Selected papers
+        file: data/papers.yaml
+        fields:
+          - label: Papers (newest first)
+            name: papers
+            widget: list
+            fields:
+              - {label: Year, name: year, widget: string}
+              - {label: Title, name: title, widget: string}
+              - {label: Authors, name: authors, widget: string}
+              - {label: Journal, name: journal, widget: string}
+              - {label: Address (DOI link), name: url, widget: string}
+              - {label: What it shows, name: text, widget: text}
       - name: methods
         label: How I read deformation
         file: data/methods.yaml
@@ -102,7 +113,7 @@ collections:
               - {label: Text, name: text, widget: text}
               - {label: Tools, name: tools, widget: string, required: false}
       - name: path
-        label: How I got here
+        label: Academic and research path
         file: data/path.yaml
         fields:
           - {label: Story, name: bio, widget: text}

@@ -1,9 +1,9 @@
 {{ define "main" }}
 {{ partial "hero.html" . }}
+<nav class="jump" aria-label="Sections"><a href="#top" aria-label="NP, back to top">NP ↑</a>{{ range partial "visible-bands.html" . }}<a href="#{{ .key }}">{{ .label }}</a>{{ end }}</nav>
 {{ partial "bands.html" . }}
 <section class="tail">
   <picture><source media="(max-width: 600px)" srcset="{{ "img/contours-woods-phone.svg" | relURL }}"><img class="wm" src="{{ "img/contours-woods.svg" | relURL }}" alt=""></picture>
-  {{ partial "links.html" . }}
   {{ partial "about.html" . }}
   <picture><source media="(max-width: 600px)" srcset="{{ "img/woods-phone.svg" | relURL }}?v={{ readFile "static/img/woods-phone.svg" | md5 }}"><img class="woods" src="{{ "img/woods.svg" | relURL }}?v={{ readFile "static/img/woods.svg" | md5 }}" alt=""></picture>
 </section>

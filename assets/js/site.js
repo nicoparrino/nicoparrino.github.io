@@ -1,8 +1,19 @@
-// One band open at a time (for browsers without <details name>), and the "Sea & jazz" button.
+// One band open at a time (for browsers without <details name>), section links, and the "Sea & jazz" button.
 document.querySelectorAll('details[name="bands"]').forEach((d, _, all) =>
   d.addEventListener('toggle', () => { if (d.open) all.forEach((o) => { if (o !== d) o.open = false; }); }));
 
+// a link to a band opens it first, so the browser then scrolls to the right place
+const openBand = (hash) => { const d = hash && document.querySelector(`${hash} > details[name="bands"]`); if (d) d.open = true; return d; };
+document.querySelectorAll('.jump a').forEach((a) => a.addEventListener('click', () => openBand(a.hash)));
+// same for an address that already names a band, and for the browser's back and forward
+const followHash = () => { if (/^#[a-z][\w-]*$/i.test(location.hash) && openBand(location.hash)) document.querySelector(location.hash).scrollIntoView(); };
+addEventListener('hashchange', followHash); followHash();
+
 const btn = document.querySelector('.sound');
+// Alt+J (Option+J on a Mac) from anywhere on the page; e.code, because Option changes the typed letter
+btn && document.addEventListener('keydown', (e) => {
+  if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && e.code === 'KeyJ') { e.preventDefault(); btn.click(); }
+});
 let snd = null;
 btn && btn.addEventListener('click', () => {
   if (snd) { clearInterval(snd.t); snd.au.pause(); snd.ctx.close(); snd = null; btn.setAttribute('aria-pressed', 'false'); return; }

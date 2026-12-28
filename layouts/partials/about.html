@@ -3,6 +3,7 @@
   <details class="glass about">
     <summary><span class="label">About this page</span><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4,7 L9,12 L14,7"/></svg></summary>
     {{ range $a.rows }}<div class="row"><p class="label">{{ .title }}</p><p>{{ .text }}</p></div>{{ end }}
+    <button class="sound" type="button" aria-pressed="false" data-audio="{{ "audio/jazz.mp3" | relURL }}"><svg class="i-play" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3,1.5 L10.5,6 L3,10.5 Z"/></svg><svg class="i-pause" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="3" height="9" rx="0.5"/><rect x="7" y="1.5" width="3" height="9" rx="0.5"/></svg><span>Sea &amp; jazz</span></button>
   </details>
   <p class="closing">{{ $a.closing }}</p>
 </div>

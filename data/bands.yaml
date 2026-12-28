@@ -1,44 +1,45 @@
 # One entry per band (a "terrace"), from the coast inland.
-# type: posts -> pages in content/<section>/ ; steps -> data/<data>.yaml ; path -> data/path.yaml
+# type: papers -> data/papers.yaml ; posts -> pages in content/<section>/ ; steps -> data/<data>.yaml ; path -> data/path.yaml
+# A "posts" band stays hidden until its folder has at least one post.
 # contours: name of the watermark in static/img (contours-<name>.svg and contours-<name>-phone.svg)
 bands:
-  - key: thoughts
-    label: Written in sand, worth defending
-    eye: Present shoreline
-    type: posts
-    section: thoughts
+  - key: papers
+    label: Selected papers
+    type: papers
     color: "#F4EDDC"
-    light: "#FAF7EF"
+    light: "#E6D9BC" # wet sand, so the foam shows
     line: "#1F5558"
-    dashed: false
+    foam: true
     contours: coast
     open: true
   - key: methods
     label: How I read deformation
-    eye: MIS 5.5 · ~125 kyr
     type: steps
     data: methods
     color: "#F8F2E5"
     light: "#FCF9F3"
     line: "#6F9A9A"
-    dashed: true
     contours: "125"
   - key: path
-    label: How I got here
-    eye: MIS 7.5 · ~230 kyr
+    label: Academic and research path
     type: path
     color: "#FBF8EF"
     light: "#FDFCF8"
     line: "#A9C4C3"
-    dashed: true
+    contours: "230"
+  - key: thoughts
+    label: Ideas I care about
+    type: posts
+    section: thoughts
+    color: "#FBF8EF"
+    light: "#FDFCF8"
+    line: "#A9C4C3"
     contours: "230"
   - key: blog
     label: Thoughts that deserve writing down
-    eye: MIS 9 · ~330 kyr
     type: posts
     section: blog
     color: "#FBF8EF"
     light: "#FDFCF8"
     line: "#A9C4C3"
-    dashed: true
     contours: "230"

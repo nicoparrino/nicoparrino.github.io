@@ -1,24 +1,15 @@
 name: Nicolò Parrino
 suffix: PhD
 affiliation: Researcher at Istituto Nazionale di Geofisica e Vulcanologia (INGV) · Italy
-avatar: /img/avatar.jpg
-avatar_alt: Portrait of Nicolò Parrino on a beach
-disclaimer: "This site is unfinished, and it may well stay that way. For now,
-  think of it as a hub: my profiles, my papers, a few notes."
-lead: I study active tectonics and landscape evolution across the sea-land boundary.
-tagline: "The shoreline as a measuring stick: the sea surface is an
-  equipotential surface, so a past shoreline that is no longer level tells how
-  far the land has moved relative to the sea, in one earthquake or over 125
-  kyr."
-keywords:
-  - Active tectonics
-  - Earthquake deformation
-  - Paleogeodesy
-  - Marine terraces
-invite: Interested in some of my research topics? Let's talk.
+avatar: /img/portrait.jpg
+avatar_alt: Portrait of Nicolò Parrino speaking at a conference
+lead: Active tectonics and landscape evolution across the sea-land boundary
+tagline: I study how active faults shape coastal landscapes, from single
+  earthquakes to hundreds of thousands of years, combining field mapping,
+  satellite geodesy and numerical modelling.
+invite: Please feel free to get in touch about research or collaborations.
 email: nicolo.parrino@ingv.it
-guide: "Let's pretend that each band below is a shoreline: today's, then the
-  highstands of MIS 5.5, MIS 7.5 and MIS 9. Scroll inland, and back in time ↓"
+address: INGV, Osservatorio Nazionale Terremoti · Via Archirafi 22, 90123 Palermo, Italy
 links:
   - group: papers
     items:

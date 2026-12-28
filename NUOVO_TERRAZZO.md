@@ -25,13 +25,11 @@ Aggiungi in fondo a `data/bands.yaml`, con gli stessi rientri delle altre fasce:
 ```yaml
   - key: fieldwork
     label: Field notes
-    eye: MIS 11 · ~400 kyr
     type: posts
     section: fieldwork
     color: "#FBF8EF"
     light: "#FDFCF8"
     line: "#A9C4C3"
-    dashed: true
     contours: "230"
 ```
 
@@ -39,11 +37,10 @@ Aggiungi in fondo a `data/bands.yaml`, con gli stessi rientri delle altre fasce:
 |---|---|
 | `key` | nome interno, diverso per ogni fascia |
 | `label` | titolo della fascia |
-| `eye` | etichetta della linea di costa, a destra |
 | `type` | `posts` = elenco di articoli |
 | `section` | nome della cartella creata al passo 1 |
 | `color`, `light` | colore di fondo e colore chiaro in alto |
-| `line`, `dashed` | colore della linea di costa; `true` = tratteggiata |
+| `line` | colore della linea di costa |
 | `contours` | isolinee di sfondo: `coast`, `"125"`, `"230"` o `woods` |
 | `open` | facoltativo; `true` = fascia aperta all'arrivo sulla pagina (una sola) |
 
@@ -79,14 +76,10 @@ In `static/admin/config.yml` incolla questo subito prima della riga `  - name: s
 
 Se *Article* resta vuoto, in home compare solo la nota; se lo riempi, il titolo diventa un link alla pagina dell'articolo.
 
-## 5. Aggiornare la frase in home
-
-Il campo `guide` in `data/profile.yaml` elenca le linee di costa (oggi MIS 5.5, MIS 7.5 e MIS 9): aggiungi quella nuova.
-
 ## Se qualcosa non va
 
 - **Il sito dà errore**: quasi sempre sono i rientri. Nei file `.yaml` e `.yml` si usano spazi, mai tabulazioni. Un'altra causa: una copia di sicurezza lasciata in `data/` (per esempio `bands.yaml.bak`); tienila fuori da quella cartella.
-- **La fascia compare ma è vuota**: `section` deve essere identico al nome della cartella, e la cartella deve contenere almeno un articolo oltre a `_index.md`.
+- **La fascia non compare**: `section` deve essere identico al nome della cartella, e la cartella deve contenere almeno un articolo oltre a `_index.md`.
 - **La voce non compare nell'editor**: ricarica la pagina `/admin/`.
 
 Per togliere un terrazzo, cancella la fascia (passo 2) e la voce nell'editor (passo 3). Gli articoli spariscono dalla home ma restano raggiungibili al loro indirizzo finché non elimini anche la cartella.

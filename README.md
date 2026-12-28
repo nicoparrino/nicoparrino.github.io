@@ -30,15 +30,16 @@ Ogni modifica (dall'editor o a mano nei file) si vede subito nel browser. Il sit
 |---|---|---|
 | Intestazione, email, link | `data/profile.yaml` | Site sections → Header and links |
 | Fasce (terrazzi) | `data/bands.yaml` | Site sections → Bands |
-| Note brevi (primo terrazzo) | `content/thoughts/*.md` | Written in sand (notes) |
+| Pubblicazioni scelte | `data/papers.yaml` | Site sections → Selected papers |
+| Note brevi | `content/thoughts/*.md` | Ideas I care about (notes) |
 | Articoli del blog | `content/blog/*.md` | Thoughts that deserve writing down (blog) |
 | Metodi | `data/methods.yaml` | Site sections → How I read deformation |
-| Percorso, CV | `data/path.yaml` | Site sections → How I got here |
+| Percorso, CV | `data/path.yaml` | Site sections → Academic and research path |
 | Note in fondo | `data/about.yaml` | Site sections → About this page |
 
-**Scrivere un articolo del blog**: in *Thoughts that deserve writing down (blog)* → *New Post*. Il più recente compare per primo.
+**Scrivere un articolo del blog**: in *Thoughts that deserve writing down (blog)* → *New Post*. Il più recente compare per primo. Il terrazzo del blog compare in home solo dopo il primo articolo.
 
-**Scrivere una nota breve**: in *Written in sand (notes)* → *New Note*. Se il campo *Article* resta vuoto compare solo la nota in home; se lo riempi, il titolo diventa un link alla pagina dell'articolo.
+**Scrivere una nota breve**: in *Ideas I care about (notes)* → *New Note*. Se il campo *Article* resta vuoto compare solo la nota in home; se lo riempi, il titolo diventa un link alla pagina dell'articolo.
 
 **Aggiungere un terrazzo**: segui i passaggi in [NUOVO_TERRAZZO.md](NUOVO_TERRAZZO.md).
 
@@ -53,4 +54,4 @@ Segui la lista in [PUBBLICARE.md](PUBBLICARE.md). L'editor `/admin` resta solo s
 - Stile: `assets/css/main.css`; struttura: `layouts/`.
 - Isolinee, mare e bosco sono immagini in `static/img/`, generate da `tools/` (Python + numpy): `python tools/gen_land.py static/img` e `python tools/gen_sea.py static/img`.
 - Simbolo del sito: `static/img/icon.svg`; copie per browser vecchi e iPhone: `static/favicon.ico`, `static/apple-touch-icon.png`.
-- Musica: `static/audio/jazz.mp3` ("Jazz" di lnplusmusic, Pixabay).
+- Musica: `static/audio/jazz.mp3` ("Jazz" di lnplusmusic, Pixabay). Si avvia e si ferma con Alt + J (Option + J sul Mac) o dal pulsante in *About this page*.

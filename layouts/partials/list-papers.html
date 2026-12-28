@@ -1,0 +1,12 @@
+<div class="glass list">
+{{ range . }}
+  <div class="row">
+    <p class="label">{{ .year }}</p>
+    <div>
+      <h3><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+      <p>{{ .text }}</p>
+      <p class="small">{{ replace (htmlEscape .authors) "N. Parrino" "<strong>N. Parrino</strong>" | safeHTML }} · <em>{{ .journal }}</em></p>
+    </div>
+  </div>
+{{ end }}
+</div>

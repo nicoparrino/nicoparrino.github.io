@@ -1,7 +1,11 @@
 /* Palette: text #1B2625 · secondary #3A433F · accent (links only) #1F5558 */
 :root { --ink: #1B2625; --ink2: #3A433F; --accent: #1F5558; --sea: #EAF2F3; --serif: 'Spectral', Georgia, serif; --sans: 'Karla', system-ui, sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--ink); font: 500 15px/1.6 var(--sans);
+/* html colour = what Safari shows around the page (status bar, toolbar); site.js follows the scroll */
+html { background: #F7F2E5; }
+html:has(.hero) { background: #AFCDD4; }
+main { background: #fff; } /* white under the veil */
+body { margin: 0; color: var(--ink); font: 500 15px/1.6 var(--sans);
   text-shadow: 0 0 2px rgba(255,255,255,.9), 0 0 6px rgba(255,255,255,.75), 0 0 12px rgba(255,255,255,.5); }
 a { color: var(--accent); text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.25; }
@@ -42,7 +46,7 @@ p { margin: 0; }
 .band { scroll-margin-top: 60px; }
 .jump a:hover { text-decoration: underline; }
 
-/* white veil that softens every background, never the text; .edge fades by the same amount over the white body */
+/* white veil that softens every background, never the text; .edge fades by the same amount over the white main */
 :root { --veil: .25; }
 .hero::after, .band::after, .tail::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #fff; opacity: var(--veil); }
 

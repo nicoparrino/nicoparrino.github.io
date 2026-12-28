@@ -9,6 +9,17 @@ document.querySelectorAll('.jump a').forEach((a) => a.addEventListener('click', 
 const followHash = () => { if (/^#[a-z][\w-]*$/i.test(location.hash) && openBand(location.hash)) document.querySelector(location.hash).scrollIntoView(); };
 addEventListener('hashchange', followHash); followHash();
 
+// iPhone Safari paints its bars with the page background: sea at the top, sand in between, woods at the bottom
+const hero = document.querySelector('.hero'), tail = document.querySelector('.tail');
+if (hero && tail) {
+  const seen = new Map();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting));
+    document.documentElement.style.backgroundColor = seen.get(hero) ? '#AFCDD4' : seen.get(tail) ? '#E5EBDA' : '#F7F2E5';
+  });
+  io.observe(hero); io.observe(tail);
+}
+
 const btn = document.querySelector('.sound');
 // Alt+J (Option+J on a Mac) from anywhere on the page; e.code, because Option changes the typed letter
 btn && document.addEventListener('keydown', (e) => {

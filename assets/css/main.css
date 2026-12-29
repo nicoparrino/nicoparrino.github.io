@@ -31,7 +31,7 @@ p { margin: 0; }
 .sound[aria-pressed="true"] .i-pause { display: block; }
 .who { padding-top: 48px; text-align: center; }
 .avatar { display: block; margin: 0 auto; width: 280px; height: 280px; border-radius: 16%; border: 5px solid #fff; object-fit: cover; }
-.who h1 { margin-top: 20px; font-size: 52px; line-height: 1.1; letter-spacing: -.015em; }
+.who h1 { margin-top: 20px; font-size: 60px; line-height: 1.1; letter-spacing: -.015em; }
 .aff { margin-top: 10px; font-size: 15px; color: var(--ink2); }
 .intro { margin-top: 44px; padding: 28px 32px 26px; border-radius: 18px; }
 .intro .lead { text-wrap: balance; font: 400 28px/1.25 var(--serif); letter-spacing: -.01em; margin-bottom: 18px; }
@@ -40,8 +40,8 @@ p { margin: 0; }
 .mail a { font: 400 20px/1.3 var(--serif); }
 .hero .tiles { margin-top: 28px; }
 /* section links: start over the bottom of the hero, then stay at the top of the screen */
-.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; max-width: 844px; margin: -76px auto 20px; padding: 8px 32px; overflow-x: auto; scrollbar-width: none; }
-.jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 11px; border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: 0 1px 5px rgba(27,38,37,.16); font-weight: 600; font-size: 14px; text-decoration: none; text-shadow: none; }
+.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; width: calc(100% - 64px); max-width: 780px; margin: -76px auto 20px; padding: 8px 0; border-radius: 28px; overflow-x: auto; scrollbar-width: none; }
+.jump a { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 11px; border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: 0 1px 5px rgba(27,38,37,.16); font-weight: 600; font-size: 14px; text-decoration: none; text-shadow: none; }
 .band { scroll-margin-top: 60px; }
 .jump a:hover { text-decoration: underline; }
 
@@ -103,10 +103,10 @@ details[open] > summary .chev { transform: rotate(180deg); }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
-  .jump { padding: 8px 20px; }
+  .jump { width: calc(100% - 40px); }
   .who { padding-top: 24px; }
   .avatar { width: 220px; height: 220px; border-width: 4px; }
-  .who h1 { font-size: 34px; }
+  .who h1 { font-size: 40px; }
   .intro { margin-top: 28px; padding: 20px 18px 18px; }
   .intro .lead { font-size: 22px; }
   .head h2 { font-size: 22px; }

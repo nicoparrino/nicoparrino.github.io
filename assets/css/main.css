@@ -32,7 +32,6 @@ p { margin: 0; }
 .who { padding-top: 48px; text-align: center; }
 .avatar { display: block; margin: 0 auto; width: 280px; height: 280px; border-radius: 16%; border: 5px solid #fff; object-fit: cover; }
 .who h1 { margin-top: 20px; font-size: 52px; line-height: 1.1; letter-spacing: -.015em; }
-.who h1 span { font: 400 .36em var(--sans); letter-spacing: .04em; color: var(--ink2); }
 .aff { margin-top: 10px; font-size: 15px; color: var(--ink2); }
 .intro { margin-top: 44px; padding: 28px 32px 26px; border-radius: 18px; }
 .intro .lead { text-wrap: balance; font: 400 28px/1.25 var(--serif); letter-spacing: -.01em; margin-bottom: 18px; }

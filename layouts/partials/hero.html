@@ -4,8 +4,8 @@
   <div class="wrap">
     <div class="who">
       <img class="avatar" src="{{ $p.avatar | relURL }}" alt="{{ $p.avatar_alt }}" width="280" height="280">
-      <h1>{{ $p.name }}{{ with $p.suffix }}<span> {{ . }}</span>{{ end }}</h1>
-      <p class="aff">{{ $p.affiliation }}</p>
+      <h1>{{ $p.name }}</h1>
+      <p class="aff">{{ with $p.suffix }}{{ . }} · {{ end }}{{ $p.affiliation }}</p>
     </div>
     <div class="glass intro">
       <p class="lead">{{ $p.lead }}</p>

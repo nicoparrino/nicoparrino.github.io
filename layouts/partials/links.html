@@ -1,5 +1,5 @@
 <nav class="tiles" aria-label="Profiles">
-  {{ range hugo.Data.profile.links }}{{ range .items }}
+  {{ range hugo.Data.profile.links }}
   <a class="tile" href="{{ .url }}" target="_blank" rel="noopener"><span class="glass chip" aria-hidden="true">{{ with .icon }}<img src="{{ . | relURL }}" alt="">{{ else }}{{ .abbr }}{{ end }}</span><span class="name">{{ .name }}</span></a>
-  {{ end }}{{ end }}
+  {{ end }}
 </nav>

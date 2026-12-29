@@ -4,8 +4,7 @@ papers:
     title: Tectonic activity and river mouth proximity drive submarine canyon retreat along Italian coasts
     authors: N. Parrino, F. Caldareri, P. Burrato, M. Palano, S. Stramondo, V. Lo Presti, M. Agate, M. Gasparo Morticelli, A. Sulli
     journal: Communications Earth & Environment
-    # Temporary: nature.com is offline since 24 December 2026. Then back to https://doi.org/10.1038/s43247-026-03373-7
-    url: https://hdl.handle.net/10447/703006
+    url: https://doi.org/10.1038/s43247-026-03373-7
     text: "More than 2,700 canyon heads around Italy, set against seismicity, uplift rates and satellite-measured deformation. Proximity to river mouths and regional seismicity are the primary drivers of a canyon's susceptibility to retreat."
   - year: "2026"
     title: "Morphometric inversion of paleo-geodetic markers along the Kachchh Mainland Fault: harmonizing fault kinematics and seismic potential in Kachchh, Western India"

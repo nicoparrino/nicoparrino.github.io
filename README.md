@@ -32,12 +32,10 @@ Ogni modifica (dall'editor o a mano nei file) si vede subito nel browser. Il sit
 | Fasce (terrazzi) | `data/bands.yaml` | Site sections → Bands |
 | Pubblicazioni scelte | `data/papers.yaml` | Site sections → Selected papers |
 | Note brevi | `content/thoughts/*.md` | Ideas I care about (notes) |
-| Articoli del blog | `content/blog/*.md` | Thoughts that deserve writing down (blog) |
+| Statement sull'AI | `content/ai-statement.md` | (solo a mano) |
 | Metodi | `data/methods.yaml` | Site sections → How I read deformation |
 | Percorso, CV | `data/path.yaml` | Site sections → Academic and research path |
 | Note in fondo | `data/about.yaml` | Site sections → About this page |
-
-**Scrivere un articolo del blog**: in *Thoughts that deserve writing down (blog)* → *New Post*. Il più recente compare per primo. Il terrazzo del blog compare in home solo dopo il primo articolo.
 
 **Scrivere una nota breve**: in *Ideas I care about (notes)* → *New Note*. Se il campo *Article* resta vuoto compare solo la nota in home; se lo riempi, il titolo diventa un link alla pagina dell'articolo.
 
@@ -45,13 +43,24 @@ Ogni modifica (dall'editor o a mano nei file) si vede subito nel browser. Il sit
 
 **Loghi dei link**: metti il file in `static/img/` e scrivi il percorso (es. `/img/orcid.svg`) nel campo *Logo*; senza logo compare la sigla.
 
-## 4. Pubblicare su GitHub Pages (quando sei pronto)
+## 4. Pubblicare
 
-Segui la lista in [PUBBLICARE.md](PUBBLICARE.md). L'editor `/admin` resta solo sul tuo computer: non va pubblicato.
+Il sito è su https://nicoparrino.github.io e si aggiorna da solo a ogni `git push`, grazie a `.github/workflows/pubblica.yml`:
+
+```bash
+git add -A
+git commit -m "Cosa ho cambiato"
+git push
+```
+
+L'editor `/admin` resta solo sul tuo computer: la pubblicazione lo toglie. Il repository è pubblico, quindi chiunque può leggere anche le bozze e le versioni vecchie dei file.
 
 ## 5. Grafica
 
 - Stile: `assets/css/main.css`; struttura: `layouts/`.
-- Isolinee, mare e bosco sono immagini in `static/img/`, generate da `tools/` (Python + numpy): `python tools/gen_land.py static/img` e `python tools/gen_sea.py static/img`.
+- Isolinee, mare e bosco sono immagini in `static/img/`, generate con `python tools/gen_backgrounds.py` (serve numpy).
+- Caratteri: Karla e Spectral, in `static/fonts/` con le loro licenze.
+- Anteprima dei link condivisi: `static/img/share.png`, ricavata da `tools/share.svg` con `rsvg-convert tools/share.svg -o static/img/share.png`.
+- CV: `static/cv/nicolo-parrino-cv.pdf`, stampato da `tools/cv.html`.
 - Simbolo del sito: `static/img/icon.svg`; copie per browser vecchi e iPhone: `static/favicon.ico`, `static/apple-touch-icon.png`.
 - Musica: `static/audio/jazz.mp3` ("Jazz" di lnplusmusic, Pixabay). Si avvia e si ferma con Alt + J (Option + J sul Mac) o dal pulsante in *About this page*.

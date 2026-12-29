@@ -2,6 +2,3 @@ baseURL = "https://nicoparrino.github.io/"
 locale = "en"
 title = "Nicolò Parrino"
 disableKinds = ["taxonomy", "term"]
-
-[markup.goldmark.renderer]
-unsafe = false

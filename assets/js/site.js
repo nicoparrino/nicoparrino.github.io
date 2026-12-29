@@ -1,55 +1,134 @@
-// One band open at a time (for browsers without <details name>), section links, and the "Sea & jazz" button.
-document.querySelectorAll('details[name="bands"]').forEach((d, _, all) =>
-  d.addEventListener('toggle', () => { if (d.open) all.forEach((o) => { if (o !== d) o.open = false; }); }));
+// --- bands ---
 
-// a link to a band opens it first, so the browser then scrolls to the right place
-const openBand = (hash) => { const d = hash && document.querySelector(`${hash} > details[name="bands"]`); if (d) d.open = true; return d; };
-document.querySelectorAll('.jump a').forEach((a) => a.addEventListener('click', () => openBand(a.hash)));
-// same for an address that already names a band, and for the browser's back and forward
-const followHash = () => { if (/^#[a-z][\w-]*$/i.test(location.hash) && openBand(location.hash)) document.querySelector(location.hash).scrollIntoView(); };
-addEventListener('hashchange', followHash); followHash();
+// One open at a time, also in browsers that ignore <details name>.
+const bands = document.querySelectorAll('details[name="bands"]');
+bands.forEach((band) => band.addEventListener('toggle', () => {
+  if (band.open) bands.forEach((other) => { if (other !== band) other.open = false; });
+}));
 
-// iPhone Safari paints its bars with the page background: sea at the top, sand in between, woods at the bottom
-const hero = document.querySelector('.hero'), tail = document.querySelector('.tail');
+// A link to a band opens it first, so the browser scrolls to the right place.
+function openBand(hash) {
+  const band = /^#[a-z][\w-]*$/i.test(hash) && document.querySelector(`${hash} > details[name="bands"]`);
+  if (band) band.open = true;
+  return band;
+}
+document.querySelectorAll('.jump a').forEach((link) => link.addEventListener('click', () => openBand(link.hash)));
+
+// Same for an address that already names a band, and for the browser's back and forward.
+function followHash() {
+  if (openBand(location.hash)) document.querySelector(location.hash).scrollIntoView();
+}
+addEventListener('hashchange', followHash);
+followHash();
+
+// --- iPhone Safari paints its bars with the page background: sea, then sand, then woods ---
+
+const hero = document.querySelector('.hero');
+const tail = document.querySelector('.tail');
 if (hero && tail) {
-  const seen = new Map();
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => seen.set(e.target, e.isIntersecting));
-    document.documentElement.style.backgroundColor = seen.get(hero) ? '#AFCDD4' : seen.get(tail) ? '#E5EBDA' : '#F7F2E5';
+  const visible = new Map();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
+    document.documentElement.style.backgroundColor =
+      visible.get(hero) ? '#AFCDD4' : visible.get(tail) ? '#E5EBDA' : '#F7F2E5';
   });
-  io.observe(hero); io.observe(tail);
+  observer.observe(hero);
+  observer.observe(tail);
 }
 
-const btn = document.querySelector('.sound');
-// Alt+J (Option+J on a Mac) from anywhere on the page; e.code, because Option changes the typed letter
-btn && document.addEventListener('keydown', (e) => {
-  if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && e.code === 'KeyJ') { e.preventDefault(); btn.click(); }
-});
-let snd = null;
-btn && btn.addEventListener('click', () => {
-  if (snd) { clearInterval(snd.t); snd.au.pause(); snd.ctx.close(); snd = null; btn.setAttribute('aria-pressed', 'false'); return; }
-  const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-  const ctx = new A(), now = ctx.currentTime, R = Math.random;
-  const out = ctx.createGain(); out.gain.setValueAtTime(0, now); out.gain.linearRampToValueAtTime(0.9, now + 2); out.connect(ctx.destination);
-  // surf: band-passed noise swelling and drawing back, every 6.5-10 s
-  const nb = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), nd = nb.getChannelData(0);
-  for (let i = 0; i < nd.length; i++) nd[i] = R() * 2 - 1;
-  const noise = () => { const n = ctx.createBufferSource(); n.buffer = nb; n.loop = true; return n; };
-  const filt = (type, f, q) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; };
-  const crash = ctx.createGain(), back = ctx.createGain(); crash.gain.value = 0; back.gain.value = 0;
-  const cf = filt('bandpass', 700, 0.6), bf = filt('highpass', 2500), bl = filt('lowpass', 7000), n1 = noise(), n2 = noise();
-  n1.connect(cf); cf.connect(crash); crash.connect(out); n2.connect(bf); bf.connect(bl); bl.connect(back); back.connect(out);
-  n1.start(); n2.start(); n2.playbackRate.value = 0.93;
-  const wave = (t) => {
-    crash.gain.setTargetAtTime(0.5, t, 0.5); crash.gain.setTargetAtTime(0.0001, t + 1.4, 1.1);
-    cf.frequency.setTargetAtTime(1100, t, 0.6); cf.frequency.setTargetAtTime(450, t + 1.4, 1.5);
-    back.gain.setTargetAtTime(0.16, t + 1.6, 0.6); back.gain.setTargetAtTime(0.0001, t + 3, 1.4);
-    bl.frequency.setTargetAtTime(7000, t + 1.6, 0.3); bl.frequency.setTargetAtTime(2500, t + 3, 1.5);
+// --- "Sea & jazz" button ---
+
+// Surf made of filtered noise: each wave crashes, then draws back. Returns the function that schedules one.
+function createSurf(ctx, output) {
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+
+  const noise = (rate) => {
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.playbackRate.value = rate;
+    source.start();
+    return source;
   };
-  let wv = now + 0.3;
-  const tick = () => { while (wv < ctx.currentTime + 3) { wave(wv); wv += 6.5 + R() * 3.5; } };
-  // music, fading in
-  const au = new Audio(btn.dataset.audio); au.loop = true; au.volume = 0; au.play().catch(() => {});
-  let vol = 0; const fade = setInterval(() => { vol = Math.min(0.5, vol + 0.025); au.volume = vol; if (vol >= 0.5) clearInterval(fade); }, 150);
-  tick(); snd = { ctx, au, t: setInterval(tick, 250) }; btn.setAttribute('aria-pressed', 'true');
-});
+  const filter = (type, frequency, Q = 1) => new BiquadFilterNode(ctx, { type, frequency, Q });
+
+  const crash = new GainNode(ctx, { gain: 0 });
+  const crashTone = filter('bandpass', 700, 0.6);
+  noise(1).connect(crashTone).connect(crash).connect(output);
+
+  const backwash = new GainNode(ctx, { gain: 0 });
+  const backwashTone = filter('lowpass', 7000);
+  noise(0.93).connect(filter('highpass', 2500)).connect(backwashTone).connect(backwash).connect(output);
+
+  return (t) => {
+    crash.gain.setTargetAtTime(0.5, t, 0.5);
+    crash.gain.setTargetAtTime(0.0001, t + 1.4, 1.1);
+    crashTone.frequency.setTargetAtTime(1100, t, 0.6);
+    crashTone.frequency.setTargetAtTime(450, t + 1.4, 1.5);
+    backwash.gain.setTargetAtTime(0.16, t + 1.6, 0.6);
+    backwash.gain.setTargetAtTime(0.0001, t + 3, 1.4);
+    backwashTone.frequency.setTargetAtTime(7000, t + 1.6, 0.3);
+    backwashTone.frequency.setTargetAtTime(2500, t + 3, 1.5);
+  };
+}
+
+// Starts surf and music, both fading in. Returns the function that stops them.
+function playSound(musicUrl) {
+  const ctx = new AudioContext();
+  const output = new GainNode(ctx, { gain: 0 });
+  output.gain.setValueAtTime(0, ctx.currentTime);
+  output.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 2);
+  output.connect(ctx.destination);
+
+  const addWave = createSurf(ctx, output);
+  let nextWave = ctx.currentTime + 0.3;
+  const scheduleWaves = () => {
+    while (nextWave < ctx.currentTime + 3) {
+      addWave(nextWave);
+      nextWave += 6.5 + Math.random() * 3.5;
+    }
+  };
+  scheduleWaves();
+  const waves = setInterval(scheduleWaves, 250);
+
+  const music = new Audio(musicUrl);
+  music.loop = true;
+  music.volume = 0;
+  music.play().catch(() => {}); // without the music, the surf still plays
+  let volume = 0;
+  const fade = setInterval(() => {
+    volume = Math.min(0.5, volume + 0.025);
+    music.volume = volume;
+    if (volume === 0.5) clearInterval(fade);
+  }, 150);
+
+  return () => {
+    clearInterval(waves);
+    clearInterval(fade);
+    music.pause();
+    ctx.close();
+  };
+}
+
+const soundButton = document.querySelector('.sound');
+if (soundButton) {
+  let stop = null;
+  soundButton.addEventListener('click', () => {
+    if (stop) {
+      stop();
+      stop = null;
+    } else {
+      stop = playSound(soundButton.dataset.audio);
+    }
+    soundButton.setAttribute('aria-pressed', String(Boolean(stop)));
+  });
+  // Alt+J (Option+J on a Mac); e.code, because Option changes the typed letter
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && e.code === 'KeyJ') {
+      e.preventDefault();
+      soundButton.click();
+    }
+  });
+}

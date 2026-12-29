@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   pubblica:
-    if: ${{ !github.event.repository.private }} # does nothing in the private repository
     runs-on: ubuntu-latest
     environment:
       name: github-pages

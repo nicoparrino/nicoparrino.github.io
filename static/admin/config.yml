@@ -1,7 +1,7 @@
-# Decap CMS: the editor at /admin. Replace USERNAME/REPOSITORY with your GitHub repository.
+# Decap CMS: the editor at /admin, used only on the local computer (pubblica.yml removes it from the published site).
 backend:
   name: github
-  repo: USERNAME/REPOSITORY
+  repo: nicoparrino/nicoparrino.github.io
   branch: main
 # Edit on your own computer without logging in: run `npx decap-server` next to `hugo server`.
 local_backend: true
@@ -23,20 +23,6 @@ collections:
       - {label: Date, name: date, widget: datetime, required: false}
       - {label: Article (leave empty for a note without its own page), name: body, widget: markdown, required: false}
 
-  # No order field: posts without a weight are listed newest first.
-  - name: blog
-    label: Thoughts that deserve writing down (blog)
-    label_singular: Post
-    folder: content/blog
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - {label: Title, name: title, widget: string}
-      - {label: Category, name: category, widget: string}
-      - {label: Summary (shown on the home page), name: summary, widget: text}
-      - {label: Date, name: date, widget: datetime}
-      - {label: Article, name: body, widget: markdown}
-
   - name: site
     label: Site sections
     files:
@@ -54,19 +40,14 @@ collections:
           - {label: Invitation, name: invite, widget: string}
           - {label: Email, name: email, widget: string}
           - {label: Work address, name: address, widget: string}
-          - label: Link groups
+          - label: Links
             name: links
             widget: list
             fields:
-              - {label: Group, name: group, widget: string}
-              - label: Links
-                name: items
-                widget: list
-                fields:
-                  - {label: Short label, name: abbr, widget: string}
-                  - {label: Name, name: name, widget: string}
-                  - {label: Address, name: url, widget: string}
-                  - {label: Logo, name: icon, widget: image, required: false}
+              - {label: Short label, name: abbr, widget: string}
+              - {label: Name, name: name, widget: string}
+              - {label: Address, name: url, widget: string}
+              - {label: Logo, name: icon, widget: image, required: false}
       - name: bands
         label: Bands (terraces)
         file: data/bands.yaml

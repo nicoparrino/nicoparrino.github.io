@@ -6,6 +6,6 @@
     <div><h3>{{ .what }}</h3><p>{{ .where }}</p></div>
   </div>
   {{ end }}
-  {{ with .cv }}<p><a class="accent" href="{{ . | relURL }}">Download short CV (PDF)</a></p>{{ end }}
-  <p><a class="accent" href="{{ "ai-statement/" | relURL }}">Statement on the responsible use of AI</a></p>
+  {{ with .cv }}<p><a href="{{ . | relURL }}">Download short CV (PDF)</a></p>{{ end }}
+  <p><a href="{{ "ai-statement/" | relURL }}">Statement on the responsible use of AI</a></p>
 </div>

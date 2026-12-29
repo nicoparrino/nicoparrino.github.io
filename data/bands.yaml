@@ -1,7 +1,7 @@
 # One entry per band (a "terrace"), from the coast inland.
 # type: papers -> data/papers.yaml ; posts -> pages in content/<section>/ ; steps -> data/<data>.yaml ; path -> data/path.yaml
 # A "posts" band stays hidden until its folder has at least one post.
-# contours: name of the watermark in static/img (contours-<name>.svg and contours-<name>-phone.svg)
+# contours: name of the drawing in static/img (contours-<name>.svg and contours-<name>-phone.svg)
 bands:
   - key: papers
     label: Selected papers
@@ -31,14 +31,6 @@ bands:
     label: Ideas I care about
     type: posts
     section: thoughts
-    color: "#FBF8EF"
-    light: "#FDFCF8"
-    line: "#A9C4C3"
-    contours: "230"
-  - key: blog
-    label: Thoughts that deserve writing down
-    type: posts
-    section: blog
     color: "#FBF8EF"
     light: "#FDFCF8"
     line: "#A9C4C3"

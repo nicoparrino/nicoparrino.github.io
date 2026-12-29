@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ partial "hero.html" . }}
-<nav class="jump" aria-label="Sections"><a href="#top" aria-label="NP, back to top">NP ↑</a>{{ with hugo.Data.path.cv }}<a href="{{ . | relURL }}" aria-label="Curriculum vitae (PDF)">CV</a>{{ end }}{{ range partial "visible-bands.html" . }}<a href="#{{ .key }}">{{ .label }}</a>{{ end }}</nav>
+<nav class="jump" aria-label="Sections"><a href="#top" aria-label="NP, back to top">NP ↑</a>{{ range partial "visible-bands.html" . }}<a href="#{{ .key }}">{{ .label }}</a>{{ end }}{{ with hugo.Data.path.cv }}<a href="{{ . | relURL }}" aria-label="Curriculum vitae (PDF)">CV</a>{{ end }}</nav>
 {{ partial "bands.html" . }}
 <section class="tail">
   <picture><source media="(max-width: 600px)" srcset="{{ "img/contours-woods-phone.svg" | relURL }}"><img class="wm" src="{{ "img/contours-woods.svg" | relURL }}" alt=""></picture>

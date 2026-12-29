@@ -97,6 +97,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .article h1 { font-size: 34px; margin: 8px 0 6px; }
 .article .meta { color: var(--ink2); margin-bottom: 18px; }
 .article p { margin: 14px 0; max-width: 640px; }
+.article h2 { font-size: 24px; margin: 32px 0 6px; }
+.article li { margin: 10px 0; max-width: 640px; }
+.article ul, .article ol { margin: 14px 0; padding-left: 20px; }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }

@@ -28,6 +28,6 @@ My articles are my own work. The research questions, concepts, methodological ch
 When I publish or review scientific manuscripts, I follow the INGV editorial AI guidelines (1). I adopt the IUGS recommendations (2) as a voluntary reference for describing openness in AI.
 
 1. INGV, [AI Guidelines](https://collane-editoriali.ingv.it/index.php/index/en/linee-guida-ia), INGV editorial series (Collane editoriali INGV), accessed 29 December 2026.
-2. IUGS Commission on Geoethics, [Responsible communication of openness in geoscience AI: definitions, framework and recommendations](https://www.geoethics.org/openness-in-geoscience-ai), v1.1, 22 December 2026.
+2. IUGS Commission on Geoethics, [Responsible communication of openness in geoscience AI: definitions, framework and recommendations](https://www.geoethics.org/openness-in-geoscience-ai), accessed 29 December 2026.
 
 I will review this statement as my practice and the reference documents change.

@@ -41,8 +41,8 @@ p { margin: 0; }
 .mail a { font: 400 20px/1.3 var(--serif); }
 .hero .tiles { margin-top: 28px; }
 /* section links: start over the bottom of the hero, then stay at the top of the screen */
-.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; max-width: 844px; margin: -76px auto 20px; padding: 8px 32px; overflow-x: auto; scrollbar-width: none; }
-.jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: 0 1px 5px rgba(27,38,37,.16); font-weight: 600; font-size: 14px; text-decoration: none; text-shadow: none; }
+.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; max-width: 844px; margin: -76px auto 20px; padding: 8px 32px; overflow-x: auto; scrollbar-width: none; }
+.jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 11px; border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: 0 1px 5px rgba(27,38,37,.16); font-weight: 600; font-size: 14px; text-decoration: none; text-shadow: none; }
 .band { scroll-margin-top: 60px; }
 .jump a:hover { text-decoration: underline; }
 

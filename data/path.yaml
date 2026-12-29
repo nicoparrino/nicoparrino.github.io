@@ -5,4 +5,4 @@ rows:
   - {when: "2023 – 2025", what: "Research fellow", where: "University of Palermo · active tectonics and seismogenic potential"}
   - {when: "2022", what: "PhD in Earth and Marine Sciences", where: "University of Palermo · structural geology and tectonics"}
   - {when: "2020 – 2023", what: "Principal investigator, LEMON", where: "INQUA project on landscape evolution markers"}
-cv: ""
+cv: /cv/nicolo-parrino-cv.pdf

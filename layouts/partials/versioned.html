@@ -1,0 +1,2 @@
+{{/* Address of a file in static/ plus a mark that changes with its content, so browsers never keep an old copy. */}}
+{{ return printf "%s?v=%s" (relURL .) (readFile (printf "static/%s" .) | md5) }}

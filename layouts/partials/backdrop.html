@@ -1,4 +1,2 @@
-{{- /* Drawn background with its phone version. The ?v= changes with the drawing, so browsers never keep an old one. */ -}}
-{{- $wide := printf "img/%s.svg" .name -}}
-{{- $phone := printf "img/%s-phone.svg" .name -}}
-<picture><source media="(max-width: 600px)" srcset="{{ $phone | relURL }}?v={{ readFile (printf "static/%s" $phone) | md5 }}"><img class="{{ .class }}" src="{{ $wide | relURL }}?v={{ readFile (printf "static/%s" $wide) | md5 }}" alt=""></picture>
+{{- /* Drawn background with its phone version. */ -}}
+<picture><source media="(max-width: 600px)" srcset="{{ partial "versioned.html" (printf "img/%s-phone.svg" .name) }}"><img class="{{ .class }}" src="{{ partial "versioned.html" (printf "img/%s.svg" .name) }}" alt=""></picture>

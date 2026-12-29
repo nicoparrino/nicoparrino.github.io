@@ -79,9 +79,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
   background: linear-gradient(180deg, #FBF8EF 0, #F6F5E8 38%, #ECEFDD 70%, #DFE7D0 100%); }
 .tail .wm { opacity: .9; }
 .woods { bottom: 0; height: 460px; object-fit: cover; object-position: 50% 100%; } /* no CSS blur here: likely cause of a magenta line along its edge in iPhone Safari */
-.tiles { display: flex; flex-wrap: wrap; gap: 20px 8px; }
-.tile { display: flex; flex-direction: column; gap: 8px; width: 104px; text-decoration: none; }
-.chip { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; font: 600 14px var(--sans); letter-spacing: .04em; color: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px 12px; }
+.tile { display: flex; flex-direction: column; gap: 8px; text-align: center; text-decoration: none; }
+.chip { display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 16px; font: 600 14px var(--sans); letter-spacing: .04em; color: var(--accent); }
 .chip img { width: 48px; height: 30px; object-fit: contain; } /* wider than tall: room for wordmarks (Scopus) */
 .tile .name { text-decoration: underline; text-decoration-color: rgba(27,38,37,.3); }
 .about { max-width: 780px; margin-top: 48px; padding: 10px 28px 18px; }
@@ -112,8 +112,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
   .list, .about { padding-left: 16px; padding-right: 16px; }
   .path { padding: 20px 18px 18px; }
   .body { padding-bottom: 36px; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .tile { width: auto; }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
   .tail { padding-bottom: 260px; }
   .woods { height: 380px; }
   .wm { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.6), rgba(0,0,0,.35) 50%, rgba(0,0,0,.6)); mask-image: linear-gradient(to right, rgba(0,0,0,.6), rgba(0,0,0,.35) 50%, rgba(0,0,0,.6)); }

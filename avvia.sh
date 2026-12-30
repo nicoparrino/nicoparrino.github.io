@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Avvia il sito in locale (http://localhost:1313/) e l'editor (http://localhost:1313/admin/).
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 command -v hugo >/dev/null || { echo "Hugo non trovato: vedi README.md, passo 1."; exit 1; }
 if command -v npx >/dev/null; then
   npx --yes decap-server & CMS=$!

@@ -1,3 +1,3 @@
-{{- /* Links inside articles: other sites open in a new tab */ -}}
+{{- /* Links inside articles: other sites open in a new tab. The last trim avoids a space after the link. */ -}}
 <a href="{{ .Destination }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse .Destination).Host }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
-{{- /**/ -}}
+{{- "" -}}

@@ -36,26 +36,27 @@ def grid(width, height, step):
     return np.meshgrid(np.arange(0, width + step, step), np.arange(0, height + step, step))
 
 
+def crossing(side, x, y, step, z, corners):
+    """Point where the contour z crosses one side of the cell with top left corner x, y."""
+    nw, ne, se, sw = corners
+    if side == 0:
+        return x + step * (z - nw) / (ne - nw), y
+    if side == 1:
+        return x + step, y + step * (z - ne) / (se - ne)
+    if side == 2:
+        return x + step * (z - sw) / (se - sw), y + step
+    return x, y + step * (z - nw) / (sw - nw)
+
+
 def isoline(field, z, step):
     """SVG path of the contour of `field` at height z."""
     nw, ne, se, sw = field[:-1, :-1], field[:-1, 1:], field[1:, 1:], field[1:, :-1]
     case = (nw > z) * 8 + (ne > z) * 4 + (se > z) * 2 + (sw > z) * 1
     path = []
     for j, i in zip(*np.nonzero((case > 0) & (case < 15))):
-        a, b, c, d = nw[j, i], ne[j, i], se[j, i], sw[j, i]
-        x, y = i * step, j * step
-
-        def crossing(side):
-            if side == 0:
-                return x + step * (z - a) / (b - a), y
-            if side == 1:
-                return x + step, y + step * (z - b) / (c - b)
-            if side == 2:
-                return x + step * (z - d) / (c - d), y + step
-            return x, y + step * (z - a) / (d - a)
-
+        cell = i * step, j * step, step, z, (nw[j, i], ne[j, i], se[j, i], sw[j, i])
         for start, end in CROSSINGS[case[j, i]]:
-            path.append("M%.0f %.0fL%.0f %.0f" % (*crossing(start), *crossing(end)))
+            path.append("M%.0f %.0fL%.0f %.0f" % (*crossing(start, *cell), *crossing(end, *cell)))
     return "".join(path)
 
 
